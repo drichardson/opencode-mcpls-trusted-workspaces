@@ -1,0 +1,50 @@
+{
+  "name": "opencode-mcpls-trusted-workspaces",
+  "version": "0.1.0",
+  "description": "OpenCode plugin that starts mcpls on demand for explicitly trusted Git upstreams",
+  "type": "module",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "mcp",
+    "mcpls",
+    "lsp",
+    "language-server"
+  ],
+  "license": "MIT",
+  "author": "Doug Richardson",
+  "homepage": "https://github.com/drichardson/opencode-mcpls-trusted-workspaces#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/drichardson/opencode-mcpls-trusted-workspaces.git"
+  },
+  "bugs": {
+    "url": "https://github.com/drichardson/opencode-mcpls-trusted-workspaces/issues"
+  },
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "lib",
+    "skills",
+    "scripts/probe.mjs",
+    "scripts/trust.mjs"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "^2.4.2",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "bin": {
+    "opencode-mcpls-trust": "scripts/trust.mjs",
+    "opencode-mcpls-probe": "scripts/probe.mjs"
+  }
+}
