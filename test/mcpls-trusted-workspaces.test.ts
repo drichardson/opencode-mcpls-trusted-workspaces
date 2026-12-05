@@ -19,7 +19,7 @@ type Command = { name: string; execute: (input: { sessionID: string }) => Promis
 
 function fakeContext(directory: string) {
 	const transforms: Record<string, ((editor: never) => void)[]> = { mcp: [], skill: [], command: [] };
-	const synthetic: { sessionID: string; text: string }[] = [];
+	const synthetic: { sessionID: string; text: string; description: string }[] = [];
 	let reloads = 0;
 	const domain = (name: string) => ({
 		transform: async (callback: (editor: never) => void) => {
@@ -36,8 +36,8 @@ function fakeContext(directory: string) {
 		skill: domain("skill"),
 		command: domain("command"),
 		session: {
-			synthetic: async (input: { sessionID: string; text: string }) => {
-				synthetic.push({ sessionID: input.sessionID, text: input.text });
+			synthetic: async (input: { sessionID: string; text: string; description: string }) => {
+				synthetic.push({ sessionID: input.sessionID, text: input.text, description: input.description });
 			},
 		},
 	};
@@ -219,6 +219,7 @@ test("/mcpls-reload picks up a mapping added after startup", async (t) => {
 	assert.equal((session.mcpServers().mcpls as { command: string[] }).command[2], repoConfig);
 	assert.equal(session.synthetic.length, 1);
 	assert.match(session.synthetic[0].text, /registered as the "mcpls" MCP server/);
+	assert.equal(session.synthetic[0].description, `mcpls on: ${testUpstream} → ${repoConfig}`);
 });
 
 test("/mcpls-status explains why mcpls is off", async (t) => {
@@ -227,6 +228,7 @@ test("/mcpls-status explains why mcpls is off", async (t) => {
 	await session.commands().get("mcpls-status")!.execute({ sessionID: "s1" });
 	assert.deepEqual(session.synthetic.map((entry) => entry.sessionID), ["s1"]);
 	assert.match(session.synthetic[0].text, /^mcpls: off\nexample\.com\/org\/repo is not trusted/);
+	assert.equal(session.synthetic[0].description, `mcpls off: ${testUpstream} is not trusted, so mcpls LSP is off.`);
 });
 
 test("ships the mcpls-config skill", async (t) => {

@@ -96,7 +96,7 @@ command_run() {
     -H content-type:application/json -d "{\"name\":\"$name\",\"text\":\"\"}" -o /dev/null -w "dev: /$name http %{http_code}\n"
   sleep "${2:-2}"
   curl -sS -u "opencode:$password" "$server/api/session/$session/inbox?$query" |
-    python3 -c 'import json,sys; [print(i["payload"]["text"]) for i in json.load(sys.stdin).get("data", []) if i.get("type") == "synthetic"]'
+    python3 -c 'import json,sys; [print(i["payload"].get("description", ""), "\n" + i["payload"]["text"]) for i in json.load(sys.stdin).get("data", []) if i.get("type") == "synthetic"]'
 }
 
 cmd="${1:-help}"
