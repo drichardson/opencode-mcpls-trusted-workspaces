@@ -38,7 +38,7 @@
   "devDependencies": {
     "@opencode/plugin": "^2.4.2",
     "@types/node": "^26.6.11",
-    "typescript": "^5.9.0"
+    "typescript": "^7.0.2"
   },
   "engines": {
     "node": ">=22.19.0"
